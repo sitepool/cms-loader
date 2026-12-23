@@ -1,0 +1,32 @@
+{
+    "$schema": "./node_modules/oxlint/configuration_schema.json",
+    "categories": {
+        "correctness": "error"
+    },
+    "options": {
+        "typeAware": true
+    },
+    "ignorePatterns": ["dist/"],
+    "overrides": [
+        {
+            "files": ["test/**"],
+            "rules": {
+                "typescript/await-thenable": "off",
+                "typescript/no-array-delete": "off",
+                "typescript/no-base-to-string": "off",
+                "typescript/no-duplicate-type-constituents": "off",
+                "typescript/no-floating-promises": "off",
+                "typescript/no-for-in-array": "off",
+                "typescript/no-implied-eval": "off",
+                "typescript/no-meaningless-void-operator": "off",
+                "typescript/no-misused-spread": "off",
+                "typescript/no-redundant-type-constituents": "off",
+                "typescript/no-unsafe-unary-minus": "off",
+                "typescript/no-useless-default-assignment": "off",
+                "typescript/require-array-sort-compare": "off",
+                "typescript/restrict-template-expressions": "off",
+                "typescript/unbound-method": "off"
+            }
+        }
+    ]
+}

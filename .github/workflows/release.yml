@@ -1,0 +1,44 @@
+# Stages a release on npm. The tag comes from the pipeline of the monorepo; a person looks at the staged
+# version and approves it with a second factor (`npm stage approve`). There is no npm token: npm trusts this
+# workflow through OpenID Connect, and only for staging.
+name: Release
+
+on:
+    push:
+        tags: ['v*']
+
+permissions: {}
+
+concurrency:
+    group: release
+    cancel-in-progress: false
+
+jobs:
+    stage:
+        runs-on: ubuntu-24.04
+        timeout-minutes: 15
+        environment: npm
+        permissions:
+            contents: read
+            id-token: write
+        steps:
+            - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+              with:
+                  persist-credentials: false
+            - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+              with:
+                  node-version: 24
+                  package-manager-cache: false
+            - name: The tag names the version
+              run: |
+                  version="$(node -p 'require("./package.json").version')"
+                  test "$GITHUB_REF_NAME" = "v$version" || { echo "Tag $GITHUB_REF_NAME, package.json $version"; exit 1; }
+            - run: npm install --global npm@12.2.3 pnpm@12.15.0
+            - run: pnpm install --frozen-lockfile
+            - run: pnpm check
+            - run: pnpm build
+            - run: pnpm test
+            - name: Stage on npm
+              run: |
+                  case "$GITHUB_REF_NAME" in *-*) tag=next ;; *) tag=latest ;; esac
+                  npm stage publish --access public --tag "$tag"

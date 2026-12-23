@@ -1,0 +1,72 @@
+{
+    "name": "@sitepool/cms-loader",
+    "version": "0.17.1",
+    "description": "Astro content loader for sitepool CMS: typed collections, content locales, menus, sitemap and site search",
+    "type": "module",
+    "license": "MIT",
+    "homepage": "https://github.com/sitepool/cms-loader#readme",
+    "repository": {
+        "type": "git",
+        "url": "git+https://github.com/sitepool/cms-loader.git"
+    },
+    "keywords": [
+        "astro",
+        "astro-loader",
+        "withastro",
+        "content-loader",
+        "headless-cms",
+        "sitepool"
+    ],
+    "exports": {
+        ".": {
+            "types": "./dist/index.d.ts",
+            "import": "./dist/index.js"
+        },
+        "./editable": {
+            "types": "./dist/editable.d.ts",
+            "import": "./dist/editable.js"
+        },
+        "./widget": {
+            "types": "./dist/widget.d.ts",
+            "import": "./dist/widget.js"
+        },
+        "./search": {
+            "types": "./dist/search.d.ts",
+            "import": "./dist/search.js"
+        },
+        "./seo": {
+            "types": "./dist/seo.d.ts",
+            "import": "./dist/seo.js"
+        }
+    },
+    "files": [
+        "dist"
+    ],
+    "publishConfig": {
+        "access": "public"
+    },
+    "scripts": {
+        "build": "tsc --build",
+        "typecheck": "tsc --noEmit && tsc --noEmit -p test",
+        "lint": "oxlint",
+        "format": "oxfmt",
+        "format:check": "oxfmt --check",
+        "check": "npm run typecheck && npm run lint && npm run format:check",
+        "test": "node --test \"test/**/*.test.ts\"",
+        "prepublishOnly": "npm run build"
+    },
+    "peerDependencies": {
+        "astro": ">=7"
+    },
+    "devDependencies": {
+        "@types/node": "^24.19.5",
+        "astro": "^7.5.0",
+        "oxfmt": "0.83.0",
+        "oxlint": "1.98.0",
+        "oxlint-tsgolint": "7.1.2000",
+        "typescript": "^5.9.3"
+    },
+    "engines": {
+        "node": ">=24"
+    }
+}
